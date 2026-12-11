@@ -61,8 +61,8 @@ img{display:block;max-width:100%}
 #hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
 #hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
 #petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.names{position:absolute;left:0;right:0;top:25%;text-align:center;padding:0 10px}
-.names h1{margin:0;font-weight:400;font-family:"Pinyon Script",cursive;font-size:clamp(40px,12.4vw,62px);line-height:1.1;white-space:nowrap;color:var(--ink);text-shadow:0 0 30px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.8)}
+.names{position:absolute;left:0;right:0;top:25%;text-align:center;padding:0}
+.names h1{display:inline-block;margin:0;font-weight:400;font-family:"Pinyon Script",cursive;font-size:44px;line-height:1.1;white-space:nowrap;color:#1c1c1e;text-shadow:0 0 30px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.8)}
 .names h1 .w{display:inline-block;padding:0 .04em}.names h1 .pre{display:inline-block;font:italic 600 .36em/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--goldd);margin-right:.12em;vertical-align:.95em}.names h1 .amp{display:inline-block;font:400 1em/1 "Pinyon Script",cursive;color:var(--gold);margin:0 .1em}
 .names h1 .ch{display:inline-block;will-change:transform,filter,opacity}
 .tag{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 0;font-style:italic;font-size:21px;letter-spacing:.03em;color:var(--ink);text-shadow:0 0 14px #fff}
@@ -391,6 +391,10 @@ const startPetals=()=>{if(reduce)return;sizeCv();P=Array.from({length:34},()=>mk
   const po=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;draw()}else if(!v)run=false});po.observe($('#hero'))};
 addEventListener('resize',()=>{if(run)sizeCv()});
 
+/* ---------- keep both names inside the arch opening ---------- */
+const fitNames=()=>{const h=$('.names h1'),hero=$('#hero');if(!h||!hero)return;const avail=hero.clientWidth*.68;let fs=Math.min(48,hero.clientWidth*.12);
+  h.style.fontSize=fs+'px';while(h.scrollWidth>avail&&fs>22){fs-=1;h.style.fontSize=fs+'px'}};
+fitNames();document.fonts.ready.then(fitNames);addEventListener('resize',fitNames);
 /* ---------- split names into letters ---------- */
 $$('[data-split]').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>`<span class="ch">${c}</span>`).join('')});
 
